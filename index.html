@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>GST Invoice Generator</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="manifest" href="manifest.json">
+
+<style>
+body{font-family:Arial;background:#f1f5f9;padding:15px;}
+.box{max-width:700px;margin:auto;background:white;padding:20px;border-radius:10px;}
+h1{text-align:center;color:#1e3a8a;}
+input{width:100%;padding:8px;margin:5px 0;}
+button{padding:12px;width:100%;margin-top:10px;font-size:16px;}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>GST Invoice Generator</h1>
+
+<input id="b" placeholder="Business Name">
+<input id="c" placeholder="Client Name">
+<input id="i" placeholder="Item">
+<input id="p" type="number" placeholder="Price">
+
+<input id="g" type="number" value="18" placeholder="GST %">
+
+<button onclick="gen()">Generate Invoice</button>
+
+<div id="out"></div>
+</div>
+
+<script>
+function gen(){
+ let price=Number(p.value);
+ let gst=price*(g.value/100);
+ out.innerHTML=`
+ <h3>Invoice</h3>
+ From: ${b.value}<br>
+ To: ${c.value}<br>
+ Item: ${i.value}<br>
+ Subtotal: ₹${price}<br>
+ GST: ₹${gst.toFixed(2)}<br>
+ <b>Total: ₹${(price+gst).toFixed(2)}</b>
+ `;
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+ navigator.serviceWorker.register("service-worker.js");
+}
+</script>
+
+</body>
+</html>
